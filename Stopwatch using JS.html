@@ -1,0 +1,65 @@
+<html>
+    <head>
+        <title>Stopwatch</title>
+        <style>
+            body{
+                font-family: Arial, Helvetica, sans-serif;
+                padding: 5px;
+                margin: auto;
+                border-radius: 10px;
+                font-size: larger;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="wrapper">
+            <h1>Stopwatch</h1>
+            <p>
+            <span id="seconds">00</span>:<span id="milliseconds">00</span>
+            </p>
+            <button id="button-start">Start</button>
+            <button id="button-stop">Stop</button>
+            <button id="button-reset">Reset</button>
+        </div>
+        <script>
+            window.onload = function(){
+                let seconds=0;
+                let milliseconds=0;
+                let interval=null;
+                var appendMS=document.getElementById("milliseconds");
+                var appendS=document.getElementById("seconds");
+                var bstart=document.getElementById("button-start");
+                var bstop=document.getElementById("button-stop");
+                var breset=document.getElementById("button-reset");
+                function startTimer(){
+                    milliseconds++;
+                    if(milliseconds<10){
+                        appendMS.innerHTML="0"+milliseconds;
+                    }
+                    else{
+                        appendMS.innerHTML=milliseconds;
+                    };
+                    if (milliseconds>"99"){
+                        seconds++;
+                        appendS.innerHTML=seconds<10? "0"+seconds:seconds;
+                        milliseconds=0;
+                    };
+                };
+                bstart.onclick=function(){
+                    clearInterval(interval);
+                    interval=setInterval(startTimer,10);
+                };
+                bstop.onclick=function(){
+                    clearInterval(interval);
+                };
+                breset.onclick=function(){
+                    clearInterval(interval);
+                    seconds=0;
+                    milliseconds=0;
+                    appendMS.innerHTML="00";
+                    appendS.innerHTML="00";
+                };
+            }
+        </script>
+    </body>
+</html>
